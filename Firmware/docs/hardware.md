@@ -36,9 +36,9 @@ instead). Its wake interrupt uses
 the RB_PIN_INTX remap, so PB8 cannot also be used as an interrupt. USB, debug,
 reset and clock/RF pins must remain compatible with the actual hardware.
 
-The assembly has a 22uH DC/DC inductor and a YXC X201632MMB4SI 32MHz crystal
-with 10pF specified load. C6/C7 are not fitted. Firmware leaves oscillator load
-settings unchanged. DC/DC is enabled before switching to the 60MHz PLL clock;
+The assembly has a 22uH DC/DC inductor and a YXC YSX211SL 32MHz crystal
+(LCSC C383840) with 12pF specified load. C6/C7 are not fitted; firmware sets the CH583's
+internal load capacitance to 12pF (APP_XT32M_LOAD_PF) at boot. DC/DC is enabled before switching to the 60MHz PLL clock;
 the SDK sleep driver preserves the DC/DC enable bits.
 
 Internal VBAT measurement uses the direct battery supply; no external divider

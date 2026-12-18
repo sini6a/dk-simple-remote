@@ -38,7 +38,7 @@ pushing. Keep vendor/, build/, recovery/ and docs/archive/ ignored. Do not add t
 nested SDK repository as an accidental Git submodule. The setup script recreates it.
 
 Upload the freshly generated assets to a GitHub release after reviewing the
-hardware checklist. Use a prerelease designation until the -5dBm range/current
+hardware checklist. Use a prerelease designation until the +6dBm range/current
 candidate has been accepted. The version in config/app_config.h should match the
 release title/tag and Device Information firmware revision. No packaging command
 pushes commits, creates releases or uploads data.

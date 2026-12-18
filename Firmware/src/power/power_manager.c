@@ -24,6 +24,10 @@ void power_manager_read_status(uint8_t out[8])
 }
 void power_manager_init(void)
 {
+    /* Crystal load first, so the PLL and radio run from the tuned 32MHz. The
+     * register is kept through sleep; the SDK wake path (HSECFG_Current)
+     * read-modify-writes only the bias bits. */
+    HSECFG_Capacitance((HSECapTypeDef)APP_XT32M_LOAD_CODE);
     /* Same order as HID_Consumer/APP/hidconsumer_main.c. 22uH fitted. */
     PWR_DCDCCfg(ENABLE);
     SetSysClock(CLK_SOURCE_PLL_60MHz);

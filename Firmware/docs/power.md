@@ -19,9 +19,12 @@ a button reopens it. The host decides whether to accept the requested 15-30ms
 interval, latency 30 (wake about every 0.93s while idle) and a 5s
 supervision timeout. Without a 32kHz crystal the internal RC clock times the
 longer sleeps; verify an overnight connection and lower APP_CONN_LATENCY to
-15-20 if the link drops. Transmit power defaults to -5dBm, configurable in
-app_config.h. Lower RF output can reduce range and increase retries; it is not
-a proportional reduction in total battery current. Restore 0dBm if needed.
+15-20 if the link drops. Transmit power defaults to +6dBm (the CH583 maximum), configurable in
+app_config.h from -16 to +6dBm. Only the LE 1M and Coded PHYs are accepted, so
+the host cannot move the link to the shorter-range 2M PHY. -5dBm gave too little range on Android TV.
+With DC-DC, transmit current is about 7mA at +6dBm versus 4.5mA at 0dBm
+(datasheet); a CR2032 handles the higher peaks less well, so lower it if
+range allows.
 
 ## Battery estimate
 
@@ -60,14 +63,14 @@ Both use UUID prefix 64ac1f90-3a7b-4d52-8e61-cb0583b6 (full power UUID:
 | Byte | Meaning |
 |---|---|
 | 0 | Format, 1 |
-| 1 | Configured signed TX dBm (FB = -5) |
-| 2 | SDK TX encoding (07 = -5dBm) |
+| 1 | Configured signed TX dBm (06 = +6) |
+| 2 | SDK TX encoding (3D = +6dBm) |
 | 3 | Live DC/DC flags: bit0 enable, bit1 pre-enable, bit2 charge |
 | 4 | Boot DC/DC flags, same encoding |
 | 5-6 | Peripheral clock-gate mask, little endian |
 | 7 | Enables: bit0 ADC, bit1 buffer, bit2 temperature, bit3 TouchKey |
 
-Usual idle power record: 01 FB 07 07 07 F0 3F 00. Readback verifies register
+Usual idle power record: 01 06 3D 07 07 F0 3F 00. Readback verifies register
 configuration, not actual RF output or electrical conversion efficiency.
 Reconnect diagnostics remain in service ...0201 / characteristic ...0202;
 these use the same UUID prefix. Device Information / Firmware Revision 0x2A26

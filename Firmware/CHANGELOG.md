@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.12-no2m
+
+- Accept only the LE 1M and LE Coded PHYs (GAPROLE_PHY_TX/RX_SUPPORTED); the
+  host can no longer switch the link to 2M, which has the shortest range.
+  Advertising and connection setup stay on 1M; no PHY change is requested.
+
+## 0.6.11-tx6-xtal12
+
+- Set the CH583 internal 32MHz crystal load capacitance to 12pF at boot, matching
+  the fitted 12pF crystal (C6/C7 not fitted). Previously the chip's reset
+  value was used: 16pF (R8_XT32M_TUNE = 0x32, datasheet V1.9 §6.3), which
+  pulls a 12pF crystal slow and the RF carrier off frequency.
+- Add APP_XT32M_LOAD_PF (even values 10-24pF).
+- Raise BLE transmit power from -5dBm to +6dBm, the CH583 maximum (-5dBm
+  needed the remote very close to the Android TV). +1 to +6dBm are now
+  selectable with APP_TX_POWER_DBM.
+
 ## 0.6.10-latency30
 
 - Request connection latency 30 instead of 4: about one wake per 0.93s instead

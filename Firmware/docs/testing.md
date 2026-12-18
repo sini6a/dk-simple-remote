@@ -14,7 +14,8 @@ Before treating a candidate as stable, test on both the phone and Android TV:
 - With an existing bond, wait 30 seconds disconnected; advertising should stop.
   Press a key and verify it restarts and reconnects. Unpaired discovery lasts 2min.
 - Check the maximum intended range with the TV box in its cabinet and different
-  remote orientations. Compare -5dBm with 0dBm if keys or reconnects fail.
+  remote orientations. Compare +6dBm with 0dBm to confirm the range gain. If range is short, verify
+  the 32MHz crystal frequency/RF carrier offset and tune APP_XT32M_LOAD_PF.
 - Read Battery Level repeatedly in nRF Connect. It should return cached values.
   Refresh services if missing; then consider a fresh pairing if necessary.
 

@@ -35,7 +35,8 @@ files are local debugging artifacts. Fresh build manifests record inputs and
 image checksums. Make targets wrap the same Python commands.
 
 Configuration lives in config/app_config.h and config/board.h. APP_TX_POWER_DBM
-accepts -16, -12, -8, -5, -3, -1 or 0. The build force-includes the application
+accepts -16, -12, -8, -5, -3, -1, 0, 1, 2, 3, 4, 5 or 6 (default 6). APP_XT32M_LOAD_PF sets the 32MHz crystal load capacitance (even
+values 10-24pF, default 12). The build force-includes the application
 configuration in vendor translation units so the SDK receives its encoded RF
 setting. Host tests check the actual preprocessed vendor MCU.c for every level.
 APP_PROGRAM_BUTTONS=1 replaces Up/Down with channel increment/decrement.

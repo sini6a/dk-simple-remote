@@ -1,11 +1,11 @@
 # CH583 BLE Remote
 
 Six-button Bluetooth LE HID remote for Android TV, built for a custom CH583M
-PCB powered by a CR2032. Firmware version: **0.6.2-low-tx**.
+PCB powered by a CR2032. Firmware version: **0.6.12-no2m**.
 
 Features include keyboard/consumer controls, persistent pairing, GPIO wake,
 BLE-controlled sleep, estimated battery reporting and configurable transmit
-power. The latest candidate uses **-5dBm**; range and current consumption still
+power. The latest candidate uses **+6dBm** (the CH583 maximum) and a 12pF crystal load; range and current consumption still
 need hardware qualification. Pairing, buttons, reconnect and battery reporting
 were confirmed on the preceding 0.6.1 version.
 
@@ -43,10 +43,10 @@ for building or testing. Debug and diagnostic modes are also available.
 
 ## Flash and pair
 
-Flash `build/release/ch583-remote-0.6.2-low-tx.hex` (or `.bin`) through the
+Flash `build/release/ch583-remote-0.6.12-no2m.hex` (or `.bin`) through the
 board's established WCH USB ISP procedure. The USB bootloader requires the
 board's boot/reset sequence; this firmware does not provide runtime USB.
-Pair **CH583 Remote** through Android's normal Bluetooth settings.
+Pair **DK MiniRemote** through Android's normal Bluetooth settings.
 
 Keep existing bonds during an ordinary firmware update. If new services are
 missing, refresh discovery in nRF Connect before clearing the pairing.

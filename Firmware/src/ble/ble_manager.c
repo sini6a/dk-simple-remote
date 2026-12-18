@@ -231,6 +231,9 @@ void ble_manager_init(void)
     uint8_t io=GAPBOND_IO_CAP_NO_INPUT_NO_OUTPUT, filter=GAP_FILTER_POLICY_ALL;
     uint32_t passcode=0;
     uint16_t minimum=APP_CONN_MIN, maximum=APP_CONN_MAX, appearance=APP_APPEARANCE;
+    /* Accept 1M and Coded only: refusing 2M keeps the host from moving the link
+     * to the shortest-range PHY (SDK default is GAP_PHY_BIT_ALL). */
+    uint8_t phys=GAP_PHY_BIT_LE_1M | GAP_PHY_BIT_LE_CODED;
     unsigned pos=5+sizeof(APP_DEVICE_NAME)-1;
     CH58X_BLEInit(); HAL_Init(); check(GAPRole_PeripheralInit());
     HidDev_Init(); /* Official main: initialize HID task BEFORE application task. */
@@ -240,6 +243,8 @@ void ble_manager_init(void)
     check(battery_service_init());
     check(GAPRole_SetParameter(GAPROLE_MIN_CONN_INTERVAL,sizeof(minimum),&minimum));
     check(GAPRole_SetParameter(GAPROLE_MAX_CONN_INTERVAL,sizeof(maximum),&maximum));
+    check(GAPRole_SetParameter(GAPROLE_PHY_TX_SUPPORTED,sizeof(phys),&phys));
+    check(GAPRole_SetParameter(GAPROLE_PHY_RX_SUPPORTED,sizeof(phys),&phys));
     check(GGS_SetParameter(GGS_DEVICE_NAME_ATT,sizeof(device_name)-1,device_name));
     /* Same value in GATT as in the advertisement; SDK default is 0 (Unknown). */
     check(GGS_SetParameter(GGS_APPEARANCE_ATT,sizeof(appearance),&appearance));

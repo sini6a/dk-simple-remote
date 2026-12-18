@@ -12,7 +12,7 @@ volatile hid_diagnostics_t hid_diagnostics;
 bool hid_service_is_suspended(void) { return false; }
 static uint16_t scheduled;
 static uint32_t advertising_ticks;
-static uint8_t stored_bonds, pair_mode, filter_policy, adv_enabled, secure;
+static uint8_t stored_bonds, pair_mode, filter_policy, adv_enabled, secure, phy_tx, phy_rx;
 uint8_t remote_hid_report_enabled(uint8_t id) { return secure && id==1; }
 uint8_t remote_hid_subscription(uint8_t id) { return id==1; }
 
@@ -62,6 +62,8 @@ bStatus_t GAPRole_SetParameter(uint16_t param, uint16_t len, void *value)
         assert(found && at==len);
     }
     if (param == GAPROLE_ADV_FILTER_POLICY) filter_policy = *(uint8_t *)value;
+    if (param == GAPROLE_PHY_TX_SUPPORTED) { assert(len==1); phy_tx = *(uint8_t *)value; }
+    if (param == GAPROLE_PHY_RX_SUPPORTED) { assert(len==1); phy_rx = *(uint8_t *)value; }
     if (param == GAPROLE_ADVERT_ENABLED) {
         adv_enabled = *(uint8_t *)value;
         if (adv_enabled) { assert(!stop_requested); radio_state = GAPROLE_ADVERTISING; }
@@ -119,6 +121,7 @@ int main(void)
     stored_bonds=1; /* Cold boot already bonded; no physical erase simulated. */
     ble_manager_init(); event(START_EVENT);
     assert(hid_initialized && boot_bonds==1 && adv_enabled);
+    assert(phy_tx==(GAP_PHY_BIT_LE_1M|GAP_PHY_BIT_LE_CODED) && phy_rx==phy_tx); /* No 2M. */
     assert(advertising_ticks==MS1_TO_SYSTEM_TIME(APP_RECONNECT_WINDOW_MS));
     assert(pair_mode==GAPBOND_PAIRING_MODE_WAIT_FOR_REQ && filter_policy==GAP_FILTER_POLICY_ALL);
     signal_state(GAPROLE_CONNECTED,&link); secure=1;

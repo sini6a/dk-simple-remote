@@ -5,7 +5,7 @@
 #ifndef APP_DIAGNOSTICS
 #define APP_DIAGNOSTICS 0
 #endif
-#define APP_FIRMWARE_VERSION "0.6.10-latency30"
+#define APP_FIRMWARE_VERSION "0.6.12-no2m"
 /* GAP Appearance, advertised and in GATT: HID Keyboard (0x03C1).
  * Generic HID (0x03C0) shows as a gamepad on Android and may be filtered
  * from Android TV's accessory pairing list. */
@@ -13,9 +13,21 @@
 /* Whole-firmware radio policy, force-included by tools/build.py so the
  * vendor HAL/MCU.c sees it too. SDK constants are encoded levels, not dBm. */
 #ifndef APP_TX_POWER_DBM
-#define APP_TX_POWER_DBM (-5)
+#define APP_TX_POWER_DBM 6
 #endif
-#if APP_TX_POWER_DBM == -16
+#if APP_TX_POWER_DBM == 6
+#define BLE_TX_POWER LL_TX_POWEER_6_DBM
+#elif APP_TX_POWER_DBM == 5
+#define BLE_TX_POWER LL_TX_POWEER_5_DBM
+#elif APP_TX_POWER_DBM == 4
+#define BLE_TX_POWER LL_TX_POWEER_4_DBM
+#elif APP_TX_POWER_DBM == 3
+#define BLE_TX_POWER LL_TX_POWEER_3_DBM
+#elif APP_TX_POWER_DBM == 2
+#define BLE_TX_POWER LL_TX_POWEER_2_DBM
+#elif APP_TX_POWER_DBM == 1
+#define BLE_TX_POWER LL_TX_POWEER_1_DBM
+#elif APP_TX_POWER_DBM == -16
 #define BLE_TX_POWER LL_TX_POWEER_MINUS_16_DBM
 #elif APP_TX_POWER_DBM == -12
 #define BLE_TX_POWER LL_TX_POWEER_MINUS_12_DBM
@@ -30,8 +42,21 @@
 #elif APP_TX_POWER_DBM == 0
 #define BLE_TX_POWER LL_TX_POWEER_0_DBM
 #else
-#error Unsupported APP_TX_POWER_DBM: choose -16, -12, -8, -5, -3, -1 or 0
+#error Unsupported APP_TX_POWER_DBM: choose -16, -12, -8, -5, -3, -1, 0, 1, 2, 3, 4, 5 or 6
 #endif
+/* 32MHz crystal load capacitance, internal to the CH583 (C6/C7 not fitted).
+ * CH583 datasheet V1.9 §6.3, R8_XT32M_TUNE: RB_XT32M_C_LOAD selects the
+ * built-in load "that matches the external 32MHz crystal", 10-24pF in 2pF
+ * steps; select it from the crystal's CL. Reset value 0x32 = 16pF, which
+ * pulls a lower-CL crystal slow and shifts the RF carrier. Set this to the
+ * fitted crystal's specified CL; the fitted crystal is 12pF. */
+#ifndef APP_XT32M_LOAD_PF
+#define APP_XT32M_LOAD_PF 12
+#endif
+#if APP_XT32M_LOAD_PF < 10 || APP_XT32M_LOAD_PF > 24 || (APP_XT32M_LOAD_PF % 2)
+#error Unsupported APP_XT32M_LOAD_PF: choose an even value from 10 to 24
+#endif
+#define APP_XT32M_LOAD_CODE ((APP_XT32M_LOAD_PF - 10) / 2)
 #define APP_SAMPLE_MS 5U
 #define APP_DEBOUNCE_MS 20U
 #define APP_PAIR_HOLD_MS 5000U
