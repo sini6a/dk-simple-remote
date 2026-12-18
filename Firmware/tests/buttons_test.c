@@ -86,6 +86,7 @@ int main(void)
     /* Enter no longer forms a chord with Power. */
     reset(&s);
     step(&s, 9, 0); step(&s, 9, 20); step(&s, 9, 6000);
+    step(&s, 9, 6000 + APP_POWER_HOLD_MS); /* Timed Power hold ends. */
     assert(presses == 2 && releases == 1 && last == 0 && !s.power_down);
     /* Aborted chord suppresses Power/Up too; another full hold can fire. */
     reset(&s);
